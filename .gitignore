@@ -1,0 +1,9 @@
+target/
+warehouse/
+.idea/
+.metals/
+.bloop/
+*.class
+.vscode/
+data/
+docs/

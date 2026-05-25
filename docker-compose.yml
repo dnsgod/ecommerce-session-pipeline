@@ -1,0 +1,36 @@
+services:
+
+  spark:
+    image: apache/spark:3.5.5
+
+    container_name: backpacker-spark
+
+    ports:
+      - "4040:4040"
+
+    volumes:
+      - ./app:/opt/app
+      - ./data:/opt/data
+      - ./warehouse:/opt/warehouse
+
+    working_dir: /opt/app
+    
+    environment:
+      - SPARK_DRIVER_MEMORY=4g
+
+    command: tail -f /dev/null
+
+
+  spark-dev:
+    image: sbtscala/scala-sbt:eclipse-temurin-17.0.15_6_1.12.11_2.12.21
+
+    container_name: backpacker-sbt
+
+    volumes:
+      - ./app:/opt/app
+      - ./data:/opt/data
+      - ./warehouse:/opt/warehouse
+
+    working_dir: /opt/app
+
+    command: tail -f /dev/null
